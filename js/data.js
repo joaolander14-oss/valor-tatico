@@ -66,6 +66,56 @@ window.VAL = window.VAL || {};
     ['dmr', 'dmr1', 'DMR Precisão', 190, 60, 50, 3.5, 0, 10, 30, 2.8, 3000],
     ['dmr', 'dmr2', 'Atirador-X', 205, 70, 58, 3.0, 0, 8, 24, 2.8, 3300],
     ['sniper', 'passaro', 'Pássaro', 200, 110, 90, 1.6, 0, 7, 21, 2.7, 3600, { zoom: 2.2 }],
+    ['pistol', 'brisa', 'Brisa 8', 74, 24, 21, 6.6, 0, 13, 39, 1.5, 350],
+    ['pistol', 'cinza', 'Cinza K', 82, 27, 23, 5.2, 0, 11, 33, 1.6, 500],
+    ['pistol', 'estilete', 'Estilete', 68, 21, 18, 9, 1, 16, 48, 1.7, 650],
+    ['pistol', 'dragao', 'Dragão .44', 175, 62, 50, 1.6, 0, 6, 24, 2.4, 950, { model: 'revolver', zoom: 1.35 }],
+    ['pistol', 'pulsar', 'Pulsar P1', 88, 29, 24, 5.0, 0, 9, 27, 1.5, 600],
+    ['pistol', 'vespao', 'Vespão', 64, 21, 18, 10, 1, 22, 66, 1.9, 700],
+    ['smg', 'zumbi', 'Zumbido Z4', 74, 25, 21, 14.5, 1, 30, 90, 2.1, 1050],
+    ['smg', 'lamina', 'Lâmina LX', 80, 27, 22, 12, 1, 28, 84, 2.2, 1450],
+    ['smg', 'faisca', 'Faísca', 68, 22, 19, 16, 1, 34, 102, 2.3, 950],
+    ['smg', 'corvo', 'Corvo C9', 84, 28, 24, 10.8, 1, 24, 72, 2.0, 1350],
+    ['smg', 'ciclone', 'Ciclone', 62, 21, 18, 18, 1, 45, 135, 2.9, 1150],
+    ['smg', 'mosca', 'Mosca MP', 76, 25, 21, 13, 1, 26, 78, 2.0, 1250],
+    ['smg', 'jaguar', 'Jaguar J2', 86, 29, 25, 11, 1, 30, 90, 2.3, 1550],
+    ['smg', 'pirita', 'Pirita', 70, 24, 20, 15.5, 1, 32, 96, 2.2, 1000],
+    ['shotgun', 'rugido', 'Rugido', 36, 18, 15, 1.0, 0, 4, 16, 2.4, 1000, { pellets: 9 }],
+    ['shotgun', 'vendaval', 'Vendaval', 22, 11, 9, 4.2, 1, 10, 30, 3.0, 2000, { pellets: 6 }],
+    ['shotgun', 'canhao', 'Canhão de Mão', 44, 22, 18, 0.8, 0, 2, 14, 2.5, 1100, { pellets: 8 }],
+    ['shotgun', 'aguaceiro', 'Aguaceiro', 25, 12, 10, 2.8, 0, 8, 24, 2.7, 1700, { pellets: 8 }],
+    ['shotgun', 'ceifa', 'Ceifa', 32, 16, 13, 1.3, 0, 6, 18, 2.5, 1250, { pellets: 9 }],
+    ['shotgun', 'fornalha', 'Fornalha', 27, 13, 11, 3.2, 1, 9, 27, 2.8, 1800, { pellets: 7 }],
+    ['rifle', 'aurora', 'Aurora AR', 162, 41, 35, 9.5, 1, 25, 75, 2.4, 2950],
+    ['rifle', 'cometa', 'Cometa C-1', 148, 37, 31, 12, 1, 30, 90, 2.4, 2450],
+    ['rifle', 'trovejo', 'Trovejo T-4', 172, 43, 36, 8.2, 1, 22, 66, 2.6, 3050],
+    ['rifle', 'safira', 'Safira S-7', 152, 38, 32, 11.5, 1, 30, 90, 2.3, 2550],
+    ['rifle', 'basalto', 'Basalto', 138, 35, 30, 10, 1, 35, 105, 2.8, 2250],
+    ['rifle', 'lince2', 'Lince Pesado', 168, 42, 36, 8.8, 1, 25, 75, 2.6, 2900],
+    ['rifle', 'aco', 'Aço A-3', 150, 38, 32, 11, 1, 30, 90, 2.5, 2400],
+    ['rifle', 'neblina', 'Neblina NB', 142, 36, 30, 13, 1, 30, 90, 2.2, 2150],
+    ['rifle', 'oraculo', 'Oráculo', 178, 44, 37, 7.8, 1, 20, 60, 2.7, 3150],
+    ['rifle', 'tempo', 'Tempo T-0', 154, 39, 33, 10.5, 1, 28, 84, 2.4, 2650],
+    ['rifle', 'cristal', 'Cristal CR', 158, 40, 34, 10, 1, 25, 75, 2.3, 2800],
+    ['rifle', 'quasar', 'Quasar', 146, 37, 31, 12.8, 1, 32, 96, 2.5, 2350],
+    ['rifle', 'atlas', 'Atlas AT', 165, 41, 35, 9.2, 1, 30, 90, 2.7, 2850],
+    ['rifle', 'espectro', 'Espectro X', 136, 34, 29, 14.5, 1, 36, 108, 2.4, 2050],
+    ['lmg', 'colosso', 'Colosso', 160, 42, 35, 9.5, 1, 90, 180, 5.2, 3350],
+    ['lmg', 'tormenta', 'Tormenta', 125, 31, 27, 15, 1, 110, 220, 5.4, 3050],
+    ['lmg', 'bigorna', 'Bigorna', 175, 46, 39, 8, 1, 60, 120, 4.9, 3250],
+    ['lmg', 'enxame', 'Enxame', 118, 29, 25, 17, 1, 130, 260, 5.6, 2950],
+    ['sniper', 'falcao2', 'Falcão Real', 245, 145, 115, 0.7, 0, 5, 15, 3.5, 4600],
+    ['sniper', 'gelo', 'Gélido', 220, 125, 100, 1.1, 0, 6, 18, 3.1, 3900, { zoom: 2.2 }],
+    ['sniper', 'sentinela', 'Sentinela S', 210, 115, 92, 1.3, 0, 6, 18, 2.9, 3700, { zoom: 2.2 }],
+    ['sniper', 'obus', 'Obus', 260, 155, 125, 0.55, 0, 4, 12, 3.9, 4900],
+    ['sniper', 'miragem', 'Miragem', 205, 112, 90, 1.5, 0, 7, 21, 2.8, 3500, { zoom: 2.2 }],
+    ['dmr', 'dmr3', 'Preciso P-5', 185, 58, 48, 3.8, 0, 12, 36, 2.7, 2900],
+    ['dmr', 'dmr4', 'Batedor B-2', 195, 64, 53, 3.3, 0, 10, 30, 2.8, 3100],
+    ['dmr', 'dmr5', 'Mirante', 200, 68, 56, 3.1, 0, 9, 27, 2.9, 3250],
+    ['dmr', 'dmr6', 'Lanceiro', 180, 56, 47, 4.0, 0, 14, 42, 2.6, 2750],
+    ['dmr', 'dmr7', 'Caçador', 210, 72, 60, 2.8, 0, 8, 24, 3.0, 3400],
+    ['dmr', 'dmr8', 'Prisma DM', 192, 62, 51, 3.4, 0, 10, 30, 2.7, 3050],
+    ['dmr', 'dmr9', 'Arauto', 188, 60, 50, 3.6, 0, 11, 33, 2.8, 2950],
   ];
   V.WEAPONS = ROWS.map((r, i) => {
     const c = V.CLASSES[r[0]], ex = r[12] || {};
@@ -98,6 +148,16 @@ window.VAL = window.VAL || {};
     { id: 'lia', name: 'LIA', role: 'Infiltrada', desc: 'Pequena e silenciosa, meia máscara e cachecol longo.', h: 0.89, sw: 0.9, b: 0.84, hw: 0.94, hd: 1.04, chest: 0.84, suit: 0x16202a, armor: 0x203a44, accent: 0x38ffb0, skin: 0xefd0b4, hair: 0x2a4a44, gear: 'halfmask', extra: 'tail' },
     { id: 'bolt', name: 'BOLT', role: 'Iniciador', desc: 'Magricela elétrico, cabelo arrepiado e antena nas costas.', h: 1.0, sw: 0.94, b: 0.84, hw: 0.9, hd: 1.0, chest: 0.88, suit: 0x2a2a14, armor: 0x4a4a1e, accent: 0xfff04a, skin: 0xd8a47a, hair: 0xfff04a, gear: 'none', extra: 'antenna' },
     { id: 'cinder', name: 'CINDER', role: 'Sentinela', desc: 'Robusta, capuz de oficina, mochila de torretas.', h: 0.95, sw: 1.1, b: 1.16, hw: 1.16, hd: 1.0, chest: 1.1, suit: 0x32261e, armor: 0x4e3a2c, accent: 0xff9a5a, skin: 0xa8765a, hair: 0x30180e, gear: 'headset', extra: 'backpack' },
+    { id: 'sable', name: 'SABLE', role: 'Duelista', desc: 'Capa negra, moicano violeta e passos de sombra.', h: 1.02, sw: 0.94, b: 0.88, hw: 0.95, hd: 0.96, chest: 0.9, suit: 0x18141f, armor: 0x2e2342, accent: 0xa66bff, skin: 0xd3a27d, hair: 0xa66bff, gear: 'mohawk', extra: 'cape' },
+    { id: 'tide', name: 'TIDE', role: 'Controlador', desc: 'Surfista tático: boné, tanque de água nas costas.', h: 1.0, sw: 1.08, b: 1.12, hw: 1.04, hd: 1.0, chest: 1.1, suit: 0x16303a, armor: 0x21505e, accent: 0x3de0ff, skin: 0xc78f68, hair: 0x0f2a33, gear: 'cap', extra: 'tank' },
+    { id: 'gale', name: 'GALE', role: 'Duelista aérea', desc: 'Leve e rápida, visor de vento e jetpack branco.', h: 0.92, sw: 0.9, b: 0.82, hw: 0.92, hd: 1.04, chest: 0.84, suit: 0x26313f, armor: 0x8da4bd, accent: 0xd8f1ff, skin: 0xf1d3b8, hair: 0xdce8f5, gear: 'visor', extra: 'jetpack' },
+    { id: 'flint', name: 'FLINT', role: 'Sentinela', desc: 'Veterano blindado, capacete e escudo de ombro.', h: 1.06, sw: 1.28, b: 1.32, hw: 1.16, hd: 1.04, chest: 1.34, suit: 0x2e2a22, armor: 0x5f5846, accent: 0xd8a640, skin: 0x9a6a46, hair: 0x181410, gear: 'helmet', extra: 'shield' },
+    { id: 'mira', name: 'MIRA', role: 'Iniciadora', desc: 'Operadora de campo com fone e drone de busca.', h: 0.97, sw: 0.96, b: 0.88, hw: 1.0, hd: 0.98, chest: 0.9, suit: 0x2a2038, armor: 0x4a3566, accent: 0xff7ad9, skin: 0xe3b693, hair: 0x3b1f4a, gear: 'headset', extra: 'drone' },
+    { id: 'zed', name: 'ZED', role: 'Infiltrado', desc: 'Silencioso, meia máscara e cachecol preto.', h: 1.0, sw: 0.92, b: 0.86, hw: 0.92, hd: 0.98, chest: 0.86, suit: 0x14181c, armor: 0x262e36, accent: 0xff5a5a, skin: 0xcfa07c, hair: 0x0c0c10, gear: 'halfmask', extra: 'scarf' },
+    { id: 'pyra', name: 'PYRA', role: 'Duelista', desc: 'Canhão de plasma no braço e cabelo de chama.', h: 0.98, sw: 1.06, b: 1.0, hw: 1.06, hd: 0.98, chest: 1.02, suit: 0x321a14, armor: 0x6b2f1e, accent: 0xffd23a, skin: 0xb98058, hair: 0xffb02e, gear: 'none', extra: 'cannon' },
+    { id: 'noor', name: 'NOOR', role: 'Suporte', desc: 'Serena, tiara luminosa e halo dourado.', h: 0.99, sw: 0.88, b: 0.8, hw: 1.06, hd: 0.95, chest: 0.82, suit: 0x3a2f1a, armor: 0x7a6430, accent: 0xffe27a, skin: 0xa8734f, hair: 0x1c1208, gear: 'tiara', extra: 'halo' },
+    { id: 'kodo', name: 'KODO', role: 'Controlador', desc: 'Ancião de chifres e bandoleira de cápsulas.', h: 1.04, sw: 1.14, b: 1.22, hw: 1.1, hd: 1.04, chest: 1.2, suit: 0x23282a, armor: 0x425054, accent: 0x74e0a0, skin: 0x8a5b3a, hair: 0x20201e, gear: 'horns', extra: 'bandolier' },
+    { id: 'echo', name: 'ECHO', role: 'Iniciador', desc: 'Óculos de rastreio e antena de sinais nas costas.', h: 1.03, sw: 0.96, b: 0.86, hw: 0.94, hd: 0.98, chest: 0.9, suit: 0x1c2a2a, armor: 0x2f4f4c, accent: 0x5affd8, skin: 0xe0b18e, hair: 0x14302c, gear: 'goggles', extra: 'antenna' },
   ];
   // type define o efeito (ver abilities.js). Cada uma ajuda o time de um jeito.
 
@@ -123,6 +183,16 @@ window.VAL = window.VAL || {};
     lia: { outfit: 'hoodie', emblem: 'diamond' },
     bolt: { hairStyle: 'spiky', outfit: 'jacket', emblem: 'bars' },
     cinder: { hairStyle: 'bob', outfit: 'hoodie', emblem: 'tri' },
+    sable: { hairStyle: 'spiky', outfit: 'coat', emblem: 'tri', eye: 0xa66bff },
+    tide: { hairStyle: 'short', outfit: 'hoodie', emblem: 'circle' },
+    gale: { hairStyle: 'tail', outfit: 'bodysuit', emblem: 'chevron', extra2: ['halo'] },
+    flint: { hairStyle: 'bald', outfit: 'vest', emblem: 'bars' },
+    mira: { hairStyle: 'bob', outfit: 'jacket', emblem: 'diamond' },
+    zed: { outfit: 'hoodie', emblem: 'cross', eye: 0xff5a5a },
+    pyra: { hairStyle: 'long', outfit: 'jacket', emblem: 'tri', eye: 0xffd23a },
+    noor: { hairStyle: 'braid', outfit: 'bodysuit', emblem: 'circle' },
+    kodo: { hairStyle: 'bald', outfit: 'coat', emblem: 'bars' },
+    echo: { hairStyle: 'short', outfit: 'jacket', emblem: 'chevron', extra2: ['antenna'] },
   };
   V.ABIL = {
     kira: [
@@ -204,7 +274,47 @@ window.VAL = window.VAL || {};
     cinder: [
       { name: 'Mini Torre', type: 'turret', charges: 2, life: 10, col: 0xff9a5a, desc: 'Duas torretas curtas (10 s) para cobrir ângulos.' },
       { name: 'Suprimentos', type: 'ammo', charges: 1, desc: 'Reabastece a munição.' },
-      { name: 'Linha de Montagem', type: 'boost', ult: true, dur: 12, speed: 1.12, fire: 1.2, col: 0xff9a5a, desc: 'Time atira 20% mais rápido e corre 12% mais por 12 s.' }]
+      { name: 'Linha de Montagem', type: 'boost', ult: true, dur: 12, speed: 1.12, fire: 1.2, col: 0xff9a5a, desc: 'Time atira 20% mais rápido e corre 12% mais por 12 s.' }],
+    sable: [
+      { name: 'Salto Umbral', type: 'dash', charges: 1, col: 0xa66bff, desc: 'Avanço de sombra para entrar ou sair de duelos.' },
+      { name: 'Véu Roxo', type: 'smoke', charges: 2, r: 3.2, life: 12, col: 0x7a4acb, desc: 'Fumaça violeta que bloqueia visão.' },
+      { name: 'Noite Eterna', type: 'blind', ult: true, r: 24, dur: 3, col: 0xa66bff, desc: 'Cega todos os inimigos que ela enxerga por 3 s.' }],
+    tide: [
+      { name: 'Maré Lenta', type: 'slow', charges: 1, r: 4.5, life: 10, col: 0x3de0ff, desc: 'Poça que reduz a velocidade dos inimigos em 55%.' },
+      { name: 'Neblina Marinha', type: 'smoke', charges: 2, r: 3.4, life: 13, col: 0x9fe8ff, desc: 'Cortina de névoa para dividir o mapa.' },
+      { name: 'Tsunami', type: 'smoke', ult: true, r: 7.5, life: 19, col: 0x3de0ff, desc: 'Domo gigante de névoa por 19 s.' }],
+    gale: [
+      { name: 'Rajada', type: 'jump', charges: 1, col: 0xd8f1ff, desc: 'Impulso aéreo: alcança ângulos altos.' },
+      { name: 'Clarão Polar', type: 'flash', charges: 2, col: 0xd8f1ff, desc: 'Cega quem olhar para o clarão.' },
+      { name: 'Furacão', type: 'strike', ult: true, r: 9, col: 0xd8f1ff, desc: 'Tempestade após 1,5 s: até 90 de dano em área.' }],
+    flint: [
+      { name: 'Escudo de Campo', type: 'wall', charges: 1, w: 6, h: 3.4, life: 10, col: 0xd8a640, desc: 'Muro sólido de 10 s que bloqueia passagem e tiros.' },
+      { name: 'Placa Extra', type: 'armor', charges: 1, r: 6, amount: 30, col: 0xd8a640, desc: '+30 de escudo para aliados num raio de 6 m.' },
+      { name: 'Posto Avançado', type: 'turret', ult: true, life: 24, col: 0xd8a640, desc: 'Torre automática de 24 s.' }],
+    mira: [
+      { name: 'Drone Batedor', type: 'scan', charges: 1, r: 22, dur: 3.5, col: 0xff7ad9, desc: 'Revela inimigos num raio de 22 m por 3,5 s.' },
+      { name: 'Dardo Rosa', type: 'tag', charges: 2, dur: 8, col: 0xff7ad9, desc: 'Marca o inimigo por 8 s para todo o time.' },
+      { name: 'Satélite', type: 'revealAll', ult: true, dur: 6, col: 0xff7ad9, desc: 'Revela todos os inimigos por 6 s.' }],
+    zed: [
+      { name: 'Passo Mudo', type: 'dash', charges: 1, col: 0xff5a5a, desc: 'Esquiva veloz para trocar de posição.' },
+      { name: 'Mina Silenciosa', type: 'trap', charges: 2, col: 0xff5a5a, desc: 'Mina: dano, lentidão e revelação de quem pisar.' },
+      { name: 'Execução', type: 'haste', ult: true, dur: 11, speed: 1.22, fire: 1.25, col: 0xff5a5a, desc: 'Por 11 s corre 22% mais e atira 25% mais rápido.' }],
+    pyra: [
+      { name: 'Bola de Fogo', type: 'fire', charges: 1, r: 3.6, life: 8, col: 0xffd23a, desc: 'Chão em chamas: nega área e interrompe plant/defuse.' },
+      { name: 'Onda de Choque', type: 'shock', charges: 2, r: 4.5, col: 0xffd23a, desc: '35 de dano e lentidão nos inimigos próximos.' },
+      { name: 'Sol Caído', type: 'strike', ult: true, r: 10, col: 0xffd23a, desc: 'Explosão solar após 1,5 s: até 90 de dano.' }],
+    noor: [
+      { name: 'Luz Dourada', type: 'heal', charges: 1, r: 4.5, life: 11, col: 0xffe27a, desc: 'Zona que cura aliados 10 PV/s por 11 s.' },
+      { name: 'Bênção', type: 'focus', charges: 1, r: 4.5, life: 12, col: 0xffe27a, desc: 'Aliados na zona plantam/desarmam 2× mais rápido.' },
+      { name: 'Ressurreição', type: 'revive', ult: true, col: 0xffe27a, desc: 'Traz de volta o último aliado abatido neste round.' }],
+    kodo: [
+      { name: 'Cápsula de Gás', type: 'smoke', charges: 3, r: 3, life: 10, col: 0x74e0a0, desc: 'Três cápsulas curtas de fumaça.' },
+      { name: 'Raízes', type: 'slow', charges: 1, r: 5, life: 10, col: 0x74e0a0, desc: 'Zona grande que reduz a velocidade em 55%.' },
+      { name: 'Muralha Viva', type: 'wall', ult: true, w: 10, h: 4, life: 14, col: 0x74e0a0, desc: 'Muralha gigante de 14 s.' }],
+    echo: [
+      { name: 'Eco', type: 'scan', charges: 1, r: 24, dur: 3, col: 0x5affd8, desc: 'Pulso de 24 m: revela inimigos por 3 s.' },
+      { name: 'Flash Sonoro', type: 'flash', charges: 1, col: 0x5affd8, desc: 'Cega inimigos no ponto — ideal para retake.' },
+      { name: 'Frequência', type: 'revealAll', ult: true, dur: 5, slow: 2, col: 0x5affd8, desc: 'Revela todos e os atrasa por 2 s.' }]
   };
 
   // ---- cadência agendada (Pattern 1) ----

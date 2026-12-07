@@ -210,7 +210,7 @@
         if (b.still > 0) { b.still -= dt; still = true; } else { b.moveT -= dt; if (b.moveT <= 0) { b.moveT = rnd(.5, 1.0); b.strafe = Math.random() < .5 ? -b.strafe : b.strafe; b.still = rnd(.3, .6) * D.burst; b.crT = dist > 12 && Math.random() < .4 ? 1 : 0; } }
         if (!still) { tvx = Math.cos(want) * b.strafe; tvz = -Math.sin(want) * b.strafe; spd = dist > 26 ? 2.0 : 1.9; if (dist > 30) { tvx -= Math.sin(want) * .8; tvz -= Math.cos(want) * .8; } else if (dist < 5) { tvx += Math.sin(want) * .8; tvz += Math.cos(want) * .8; } }
         b.cool -= dt; const slow = Math.hypot(b.vx, b.vz) < .9;
-        if (b.vis && slow && b.pause <= 0 && b.cool <= 0 && e.alive && diff < .35) {
+        if (b.vis && slow && b.pause <= 0 && b.cool <= 0 && e.alive && diff < .35 && C.los(b.x, C.eyeOf(b), b.z, e.x, C.eyeOf(e) - .25, e.z)) {
           const w = b.w, iv = (w.auto ? 1 / Math.min(w.rate, 9) : Math.max(1 / w.rate, w.klass === 'sniper' ? 1.5 : .3)) / (b.boostT > 0 ? b.fireK : 1);
           botShoot(b, e, dist, D); b.cool = iv; b.burst++; if (w.auto && b.burst >= 3 + Math.floor(Math.random() * 3)) { b.burst = 0; b.pause = rnd(.35, .8); b.still = 0; b.moveT = 0; }
         }

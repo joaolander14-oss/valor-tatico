@@ -306,6 +306,7 @@
   // compra (o convidado pede; o anfitrião valida e responde)
   Net.buyReq = function (card) {
     Net.lastRect = card.getBoundingClientRect();
+    if (card.dataset.id) { const w = V.WBY[card.dataset.id]; if (w && !(P.inv[w.slot] && P.inv[w.slot].id === w.id) && P.money < w.price) { C.toast('Créditos insuficientes ($' + w.price + ')'); C.tone(160, 110, .12, .2, 'square'); return; } }
     if (card.dataset.id) { Net.lastKey = `[data-id="${card.dataset.id}"]`; send(Net.hostConn, { t: 'buy', id: card.dataset.id }); } else if (card.dataset.s) { Net.lastKey = `[data-s="${card.dataset.s}"]`; send(Net.hostConn, { t: 'buy', s: +card.dataset.s }); }
   };
   function guestBought(m) {

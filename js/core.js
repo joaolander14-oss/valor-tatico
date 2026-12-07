@@ -89,7 +89,11 @@
   C.los = function (ax, ay, az, bx, by, bz) {
     const dx = bx - ax, dy = by - ay, dz = bz - az, l = Math.hypot(dx, dy, dz) || 1e-6, ux = dx / l, uy = dy / l, uz = dz / l;
     rayWorld(ax, ay, az, ux, uy, uz, l); if (Hit.t < l - 0.05) return false;
-    for (const z of C.zones) if (z.type === 'smoke') { const t = raySphere(ax, ay, az, ux, uy, uz, z.x, z.y, z.z, z.r); if (t >= 0 && t < l) return false; }
+    for (const z of C.zones) if (z.type === 'smoke') {
+      const r2 = z.r * z.r, ia = (ax - z.x) ** 2 + (ay - z.y) ** 2 + (az - z.z) ** 2, ib = (bx - z.x) ** 2 + (by - z.y) ** 2 + (bz - z.z) ** 2;
+      if (ia < r2 || ib < r2) return false;                                   // quem está dentro da fumaça não vê (nem é visto)
+      const t = raySphere(ax, ay, az, ux, uy, uz, z.x, z.y, z.z, z.r); if (t >= 0 && t < l) return false;
+    }
     return true;
   };
   const _b = { x0: 0, x1: 0, y0: 0, y1: 0, z0: 0, z1: 0 };
@@ -346,7 +350,7 @@
     const g = vmFor(w); g.visible = !(w && w.scope && P.zoom > w.zoom * .85); const u = g.userData;
     const adsK = w ? clamp((P.zoom - 1) / (w.zoom - 1 + 1e-6), 0, 1) : 0, eq = 1 - P.equipT, rl = P.reloadT > 0 ? Math.sin((1 - P.reloadT / w.reload) * Math.PI) : 0, bobx = Math.sin(P.bob) * .006 * (1 - adsK), boby = Math.abs(Math.cos(P.bob)) * .005 * (1 - adsK), k = P.kick;
     vmRoot.position.set(0.19 * (1 - adsK) + bobx, (-0.17 * (1 - adsK) + (u.adsY || -.1) * adsK) - eq * .35 - rl * .22 - boby, -0.38 + (1 - adsK) * -.03 + k * .06 * (1 - adsK * .5));
-    vmRoot.rotation.set(k * .1 + rl * .7 + eq * .6, rl * .3, -rl * .25 - bobx * 2); u.flash.material.opacity = Math.max(0, u.flash.material.opacity - dt * 14); u.flash2.rotation.z = u.flash.rotation.z + .8;
+    vmRoot.rotation.set(k * .1 + rl * .7 + eq * .6, rl * .3, -rl * .25 - bobx * 2); u.flash.material.opacity = Math.max(0, u.flash.material.opacity - dt * 14); if (u.glowMats) { const pu = 1.5 + .45 * Math.sin(S.T * 3.2); for (const gm of u.glowMats) { if (gm.emissiveIntensity !== undefined) gm.emissiveIntensity = pu; if (u.rainbow) { gm.color.setHSL((S.T * .25) % 1, .9, .55); if (gm.emissive) gm.emissive.copy(gm.color); } } } u.flash2.rotation.z = u.flash.rotation.z + .8;
     $('scope').style.display = (w && w.scope && adsK > .85) ? 'block' : 'none';
   };
   C.updateCrosshair = function () {

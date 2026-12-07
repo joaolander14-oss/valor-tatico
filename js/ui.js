@@ -43,6 +43,31 @@
   $('lodef').onclick = () => { S.loadout = V.DEFAULT_LOADOUT.slice(); renderLoadout(); };
   $('loclr').onclick = () => { S.loadout = []; renderLoadout(); };
   $('lorand').onclick = () => { const ids = W.map(w => w.id).sort(() => Math.random() - .5); S.loadout = ids.slice(0, LOAD_MAX); renderLoadout(); };
+
+  // ---------- skins ----------
+  let skTab = 'all', skW = V.WEAPONS[0].id, skR = null;
+  const skCol = k => '#' + (k.glow > 0 ? k.glow : 0xff4040).toString(16).padStart(6, '0'), skBody = k => '#' + k.body.toString(16).padStart(6, '0');
+  function skPrev() {
+    if (!skR) { skR = new THREE.WebGLRenderer({ canvas: $('skcv'), antialias: true, alpha: true }); skR.setSize(520, 260, false); skR.setClearColor(0, 0); skR.scene = new THREE.Scene(); skR.cam = new THREE.PerspectiveCamera(32, 2, .05, 20); skR.cam.position.set(0, .12, 1.7); skR.cam.lookAt(0, 0, -.1);
+      skR.scene.add(new THREE.AmbientLight(0xffffff, .7)); const dl = new THREE.DirectionalLight(0xffffff, 1.1); dl.position.set(1, 2, 2); skR.scene.add(dl); const dl2 = new THREE.DirectionalLight(0x6ab0ff, .6); dl2.position.set(-2, 0, -1); skR.scene.add(dl2); }
+    if (skR.g) skR.scene.remove(skR.g); const w = V.WBY[skW]; skR.g = V.buildGun(w); skR.g.rotation.y = -.6; skR.g.scale.multiplyScalar(1.5); skR.scene.add(skR.g); skRender(0);
+  }
+  function skRender(t) { if (!skR || !skR.g) return; skR.g.rotation.y = -.6 + Math.sin(t) * .5; const u = skR.g.userData; if (u.glowMats) { const pu = 1.5 + .45 * Math.sin(t * 3.2); u.glowMats.forEach(m => { if (m.emissiveIntensity !== undefined) m.emissiveIntensity = pu; if (u.rainbow) { m.color.setHSL((t * .25) % 1, .9, .55); if (m.emissive) m.emissive.copy(m.color); } }); } skR.render(skR.scene, skR.cam); }
+  C.skRender = skRender;
+  function skLoop(ts) { if ($('skn').style.display !== 'flex') return; skRender(ts / 1000); requestAnimationFrame(skLoop); }
+  function renderSkins() {
+    $('sktabs').innerHTML = CL.map(c => `<button class="tab${c === skTab ? ' on' : ''}" data-t="${c}">${c === 'all' ? 'TODAS' : V.CLASSES[c].name.toUpperCase()}</button>`).join('');
+    $('skwl').innerHTML = W.filter(w => skTab === 'all' || w.klass === skTab).map(w => { const k = V.SKIN[V.skinOf(w.id)]; return `<div class="wc${w.id === skW ? ' on' : ''}" data-id="${w.id}"><b>${w.name}</b><small>${w.cls} · <em>${k.name}</em></small></div>`; }).join('');
+    const cur = V.skinOf(skW); $('sksw').innerHTML = V.SKINS.map(k => `<div class="sw${k.id === cur ? ' on' : ''}" data-k="${k.id}"><i style="background:linear-gradient(90deg,${skBody(k)} 55%,${k.glow === -1 ? '#ff4040' : k.glow > 0 ? skCol(k) : '#38e8d8'} 55%);box-shadow:0 0 8px ${k.glow > 0 ? skCol(k) : '#38e8d8'}"></i>${k.name}</div>`).join('');
+    $('skname').textContent = V.WBY[skW].name.toUpperCase(); $('skinfo').textContent = 'Skin: ' + V.SKIN[cur].name;
+  }
+  $('skopen').onclick = () => { $('skn').style.display = 'flex'; renderSkins(); skPrev(); requestAnimationFrame(skLoop); };
+  $('skclose').onclick = () => { V.saveSkins(); $('skn').style.display = 'none'; };
+  $('sktabs').onclick = e => { const t = e.target.dataset.t; if (t) { skTab = t; renderSkins(); } };
+  $('skwl').onclick = e => { const c = e.target.closest('.wc'); if (c) { skW = c.dataset.id; renderSkins(); skPrev(); } };
+  $('sksw').onclick = e => { const c = e.target.closest('.sw'); if (!c) return; V.skinMap[skW] = c.dataset.k; V.saveSkins(); renderSkins(); skPrev(); };
+  $('skall').onclick = () => { const k = V.skinOf(skW); V.skinMap = Object.assign({}, { _all: k }); V.SKINS.length; V.saveSkins(); $('skhint').textContent = 'Skin aplicada em todas as armas'; setTimeout(() => $('skhint').textContent = '', 1800); renderSkins(); skPrev(); };
+  $('skrst').onclick = () => { V.skinMap = {}; V.saveSkins(); renderSkins(); skPrev(); };
   $('loopen').onclick = () => { $('lo').style.display = 'flex'; renderLoadout(); };
   $('loclose').onclick = () => { if (!S.loadout.length) { S.loadout = V.DEFAULT_LOADOUT.slice(); } saveLoad(); $('lo').style.display = 'none'; $('loopen').textContent = `ARSENAL ${S.loadout.length}/${LOAD_MAX}`; };
 
@@ -162,7 +187,7 @@
     out.fire = [30, 60, 144].map(fps => { const st = V.Fire.newState(), w = V.WBY.vanguarda; let n = 0; for (let f = 0; f <= 10 * fps; f++) V.Fire.step(st, f / fps, true, 1e9, w.rate, true, () => n++); return { fps, shots: n, ok: Math.abs(n - w.rate * 10) <= 1 }; });
     const sx = P.x, sy = P.y, sz = P.z; let r = C.castShot(-31, 1.62, 0, -1, 0, 0, 100, 'me'); out.rayWall = { t: +r.t.toFixed(3), type: r.type, ok: r.type === 'wall' && Math.abs(r.t - 1) < .02 };
     const hv = C.hipV(), sv = P.zoom; P.zoom = V.WBY.vanguarda.zoom; const sc = C.lookScale(); P.zoom = sv; out.ads = { scale: +sc.toFixed(4), ok: Math.abs(sc - 1 / V.WBY.vanguarda.zoom) < 1e-6 };
-    P.x = sx; P.y = sy; P.z = sz; out.diff = Object.keys(C.DIFF); out.pass = out.counts.weapons === 50 && out.counts.agents === 20 && out.counts.abilities.every(n => n === 3) && out.counts.ult.every(n => n === 1) && out.dupIds === 0 && out.fire.every(f => f.ok) && out.rayWall.ok && out.ads.ok; return out;
+    P.x = sx; P.y = sy; P.z = sz; out.diff = Object.keys(C.DIFF); out.pass = out.counts.weapons === 100 && out.counts.agents === 30 && out.counts.abilities.every(n => n === 3) && out.counts.ult.every(n => n === 1) && out.dupIds === 0 && out.fire.every(f => f.ok) && out.rayWall.ok && out.ads.ok; return out;
   };
   // simula rounds sem jogador ativo (para verificar fluxo da bomba)
   V.simRounds = function (n, maxSec) {
